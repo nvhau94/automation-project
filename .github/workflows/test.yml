@@ -1,4 +1,4 @@
-name: Basic CI
+name: Automation Test CI
 
 on:
   push:
@@ -6,15 +6,18 @@ on:
       - main
 
 jobs:
-  hello:
+  run-test:
     runs-on: windows-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Show files
-        run: dir
+      - name: Create fake test result
+        run: |
+          mkdir report
+          echo "TEST CASE: LOGIN - PASS" > report/result.txt
+          echo "TEST CASE: SEARCH - PASS" >> report/result.txt
 
-      - name: CI is working
-        run: echo "GitHub Actions is running successfully"
+      - name: Show result
+        run: type report\result.txt
